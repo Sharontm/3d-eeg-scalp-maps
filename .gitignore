@@ -14,6 +14,6 @@ venv/
 # IDE
 .vscode/
 .idea/
-
+assets/
 # Node.js (if applicable)
 node_modules/
