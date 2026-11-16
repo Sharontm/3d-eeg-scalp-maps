@@ -17,3 +17,16 @@ venv/
 assets/
 # Node.js (if applicable)
 node_modules/
+
+# Unnecessary fsaverage datasets
+/bem/brain.surf
+/bem/inner_skull.surf
+/bem/outer_skull.surf
+/bem/fsaverage-inner_skull-bem.fif
+/bem/fsaverage-5120-5120-5120-bem.fif
+/bem/fsaverage-5120-5120-5120-bem-sol.fif
+/bem/fsaverage-ico-5-src.fif
+/bem/fsaverage-vol-5-src.fif
+
+# Large downloaded archive
+/fsaverage-bem.zip
