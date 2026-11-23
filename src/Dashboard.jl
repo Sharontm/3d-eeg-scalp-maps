@@ -36,6 +36,16 @@ const FONT_SECTION = 13
 const FONT_LABEL = 12
 const FONT_MUTED = 11
 
+# Number of discrete bands used for the categorical colormap mode (3-D surface
+# shading, and both 2-D/3-D colorbars).
+const N_COLOR_BINS = 8
+# Bands used for "continuous" mode -- fine enough to read as a smooth gradient.
+# Kept as a banded `cgrad` (like the categorical one) rather than a plain
+# colormap, since swapping a Makie plot's colormap between banded and
+# non-banded types at runtime raises an internal error; swapping between two
+# banded gradients of different step counts does not.
+const N_CONTINUOUS_BINS = 256
+
 # =====================================================================
 # Small layout helpers
 # =====================================================================
@@ -72,6 +82,7 @@ struct AppState
     show_labels::Observable{Bool}
     show_nose_ears::Observable{Bool}
     head_size::Observable{Float64}
+    colormap_mode::Observable{Symbol}  # :continuous or :categorical
 end
 
 "Condition spec passed to ERPProcessing: either a single index, or a (a,b) difference pair."
@@ -84,6 +95,13 @@ function build_method(name::Symbol, param::Float64)
     else
         return Gaussian(clamp(param / 10, 0.03, 0.9))
     end
+end
+
+"Colormap for the voltage fields: a near-continuous `RdBu` gradient, or `N_COLOR_BINS` discrete bands of it."
+function voltage_colormap(mode::Symbol)
+    base = to_colormap(Reverse(:RdBu))
+    n = mode == :categorical ? N_COLOR_BINS : N_CONTINUOUS_BINS
+    return cgrad(base, n; categorical = true)
 end
 
 # =====================================================================
@@ -134,6 +152,7 @@ function run_dashboard(;
         Observable(false),
         Observable(true),
         Observable(1.0),
+        Observable(:continuous),
     )
 
     fig = Figure(size = (1600, 900), backgroundcolor = COL_BG)
@@ -181,29 +200,6 @@ function build_header!(fig_pos, state::AppState, available)
     )
     colgap!(nav_gl, 10)
     colsize!(gl, 1, Relative(0.55))
-
-    on(info_btn.clicks) do _
-        d = state.dataset[]
-        println(
-            "\n--- Dataset info ---\n",
-            "Task: $(d.task)   Subject: $(d.subject)\n",
-            "Channels: $(d.n_channels) scalp electrodes\n",
-            "Labels: $(join(d.labels, ", "))\n",
-            "Sampling rate: $(d.srate) Hz   Samples: $(length(d.times))\n",
-            "Time range: $(round(first(d.times); digits=1)) to $(round(last(d.times); digits=1)) ms\n",
-            "Conditions: $(join(d.condition_names, " | "))\n",
-            "Source file: $(d.file_path)\n",
-        )
-    end
-    on(about_btn.clicks) do _
-        println(
-            "\n--- About ---\n",
-            "3D EEG Scalp Maps visualizes real ERP CORE event-related potential data.\n",
-            "Voltages are measured at discrete scalp electrodes and interpolated\n",
-            "between them (IDW or Gaussian RBF) for the continuous topoplots.\n",
-            "Built with GLMakie.jl -- a native Julia desktop application.\n",
-        )
-    end
 
     return fig_pos
 end
@@ -300,6 +296,11 @@ function build_sidebar!(fig_pos, state::AppState, available)
     nose_gl = GridLayout(nextpos())
     plain_label(nose_gl[1, 1], "Show Nose && Ears")
     nose_check = Checkbox(nose_gl[1, 2], checked = true, checkboxcolor_checked = COL_PURPLE)
+    spacer!(8)
+
+    cmap_gl = GridLayout(nextpos())
+    plain_label(cmap_gl[1, 1], "Categorical Colormap")
+    cmap_toggle = Toggle(cmap_gl[1, 2], active = false, framecolor_active = COL_PURPLE)
 
     rowgap!(gl, 4)
 
@@ -395,6 +396,10 @@ function build_sidebar!(fig_pos, state::AppState, available)
         syncing_head_model[] = false
     end
 
+    on(cmap_toggle.active) do active
+        state.colormap_mode[] = active ? :categorical : :continuous
+    end
+
     return gl
 end
 
@@ -456,10 +461,11 @@ function build_topoplot_2d!(fig_pos, state::AppState)
 
     grid_obs = Observable(grid0)
     colorrange_obs = Observable(colorrange0)
+    colormap_obs = Observable{Any}(voltage_colormap(state.colormap_mode[]))
     elec_pos_obs = Observable(Point2f.(px0, py0))
     labels_obs = Observable(d0.labels)
 
-    hm = heatmap!(ax, xs, ys, grid_obs; colormap = Reverse(:RdBu), colorrange = colorrange_obs, nan_color = :transparent)
+    hm = heatmap!(ax, xs, ys, grid_obs; colormap = colormap_obs, colorrange = colorrange_obs, nan_color = :transparent)
     lines!(ax, head_outline(); color = COL_MUTED, linewidth = 2)
     poly!(ax, nose_outline(); color = COL_PANEL, strokecolor = COL_MUTED, strokewidth = 2)
     poly!(ax, left_ear_outline(); color = COL_PANEL, strokecolor = COL_MUTED, strokewidth = 2)
@@ -473,11 +479,12 @@ function build_topoplot_2d!(fig_pos, state::AppState)
     xlims!(ax, -0.75, 0.75)
     ylims!(ax, -0.78, 0.78)
 
-    Colorbar(gl[2, 2]; colormap = Reverse(:RdBu), colorrange = colorrange_obs, label = "Voltage (μV)",
-        labelcolor = COL_MUTED, ticklabelcolor = COL_MUTED, width = 14)
-    colsize!(gl, 2, Fixed(70))
+    Colorbar(gl[3, 1]; vertical = false, colormap = colormap_obs, colorrange = colorrange_obs,
+        label = "Voltage (μV)", labelcolor = COL_MUTED, ticklabelcolor = COL_MUTED,
+        ticks = LinearTicks(9), size = 14)
+    rowsize!(gl, 3, Fixed(50))
 
-    time_caption = Label(gl[3, 1], ""; fontsize = FONT_MUTED, color = COL_MUTED, halign = :left, tellwidth = false)
+    time_caption = Label(gl[4, 1], ""; fontsize = FONT_MUTED, color = COL_MUTED, halign = :left, tellwidth = false)
 
     update! = function ()
         d = state.dataset[]
@@ -487,6 +494,7 @@ function build_topoplot_2d!(fig_pos, state::AppState)
         _, _, newgrid = voltage_grid(method, px, py, values)
         grid_obs[] = newgrid
         colorrange_obs[] = current_colorrange(values)
+        colormap_obs[] = voltage_colormap(state.colormap_mode[])
         elec_pos_obs[] = Point2f.(px, py)
         labels_obs[] = d.labels
         t = d.times[state.time_idx[]]
@@ -497,7 +505,7 @@ function build_topoplot_2d!(fig_pos, state::AppState)
     update!()
 
     for obs in (state.dataset, state.condition_idx, state.diff_wave, state.time_idx,
-                state.method_name, state.param)
+                state.method_name, state.param, state.colormap_mode)
         on(_ -> update!(), obs)
     end
 
@@ -528,12 +536,15 @@ function build_topoplot_3d!(fig_pos, state::AppState)
     values0 = current_values(state)
     method0 = build_method(state.method_name[], state.param[])
     colorrange0 = current_colorrange(values0)
-    colors0 = surface_colors(method0, ux0, uy0, uz0, values0, theta_g, phi_g; colorrange = colorrange0)
+    categorical0 = state.colormap_mode[] == :categorical
+    colors0 = surface_colors(method0, ux0, uy0, uz0, values0, theta_g, phi_g;
+        colorrange = colorrange0, categorical = categorical0, n_bins = N_COLOR_BINS)
     ex0, ey0, ez0 = electrode_surface_positions(etheta0, ephi0, point_fn0; scale = state.head_size[])
 
     X_obs = Observable(X0); Y_obs = Observable(Y0); Z_obs = Observable(Z0)
     colors_obs = Observable(colors0)
     colorrange_obs = Observable(colorrange0)
+    colormap_obs = Observable{Any}(voltage_colormap(state.colormap_mode[]))
     elec3_obs = Observable(Point3f.(ex0, ey0, ez0))
     labels_obs = Observable(d0.labels)
 
@@ -542,9 +553,10 @@ function build_topoplot_3d!(fig_pos, state::AppState)
         visible = state.show_electrodes)
     text!(ax, elec3_obs; text = labels_obs, fontsize = 9, color = COL_TEXT, visible = state.show_labels)
 
-    Colorbar(gl[2, 2]; colormap = Reverse(:RdBu), colorrange = colorrange_obs, label = "Voltage (μV)",
-        labelcolor = COL_MUTED, ticklabelcolor = COL_MUTED, width = 14)
-    colsize!(gl, 2, Fixed(70))
+    Colorbar(gl[3, 1]; vertical = false, colormap = colormap_obs, colorrange = colorrange_obs,
+        label = "Voltage (μV)", labelcolor = COL_MUTED, ticklabelcolor = COL_MUTED,
+        ticks = LinearTicks(9), size = 14)
+    rowsize!(gl, 3, Fixed(50))
 
     default_azimuth, default_elevation = 1.0, 0.5
     on(reset_btn.clicks) do _
@@ -561,19 +573,23 @@ function build_topoplot_3d!(fig_pos, state::AppState)
         values = current_values(state)
         method = build_method(state.method_name[], state.param[])
         cr = current_colorrange(values)
-        colors = surface_colors(method, ux, uy, uz, values, tg, pg; colorrange = cr)
+        categorical = state.colormap_mode[] == :categorical
+        colors = surface_colors(method, ux, uy, uz, values, tg, pg;
+            colorrange = cr, categorical = categorical, n_bins = N_COLOR_BINS)
         ex, ey, ez = electrode_surface_positions(etheta, ephi, point_fn; scale = state.head_size[])
 
         X_obs[] = X; Y_obs[] = Y; Z_obs[] = Z
         colors_obs[] = colors
         colorrange_obs[] = cr
+        colormap_obs[] = voltage_colormap(state.colormap_mode[])
         elec3_obs[] = Point3f.(ex, ey, ez)
         labels_obs[] = d.labels
     end
     update!()
 
     for obs in (state.dataset, state.condition_idx, state.diff_wave, state.time_idx,
-                state.method_name, state.param, state.show_nose_ears, state.head_size)
+                state.method_name, state.param, state.show_nose_ears, state.head_size,
+                state.colormap_mode)
         on(_ -> update!(), obs)
     end
 
