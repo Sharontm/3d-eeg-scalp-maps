@@ -144,6 +144,8 @@ function surface_colors(
     theta_grid, phi_grid;
     colorrange::Tuple{<:Real,<:Real},
     colormap::Symbol = :RdBu,
+    categorical::Bool = false,
+    n_bins::Integer = 8,
     skin_color::RGBf = RGBf(0.80, 0.78, 0.74),
 )
     electrode_dirs = [(electrode_ux[i], electrode_uy[i], electrode_uz[i]) for i in eachindex(electrode_ux)]
@@ -164,6 +166,10 @@ function surface_colors(
 
             v = interpolate_value(method, dir, electrode_dirs, values, angular_distance)
             t = hi > lo ? clamp((v - lo) / (hi - lo), 0.0, 1.0) : 0.5
+            if categorical
+                bin = clamp(floor(Int, t * n_bins), 0, n_bins - 1)
+                t = (bin + 0.5) / n_bins
+            end
             # RdBu's natural order is low=red/high=blue; ERP convention is the
             # opposite (positive=red), so the index is flipped to match the
             # 2-D topoplot's Reverse(:RdBu) and the reference design.
