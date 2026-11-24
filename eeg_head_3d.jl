@@ -234,7 +234,7 @@ end
 
 # Save initial view and open interactive window
 output_path = joinpath(
-    @__DIR__, "eeg_head_electrodes.png"
+    @__DIR__, "result/eeg_head_electrodes.png"
 )
 
 display(GLMakie.Screen(), fig)
