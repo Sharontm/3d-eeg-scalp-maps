@@ -1,0 +1,10 @@
+source = "head_model/realistic_head.stl"
+translation_adjustment_mm = [0.0, -2.0, 0.0]
+affine_4x4_rows = [[-1066.8110194399828, -1.3064667002522998e-13, 0.0, 1905.9025390010775], [1.3064667002522998e-13, -1066.8110194399828, 0.0, -67.9216257031201], [0.0, 0.0, 1066.8110194399828, -836.2887365361505], [0.0, 0.0, 0.0, 1.0]]
+upper_cap_z_cut_mm = 16.897161254882818
+rotation_adjustment_deg = [0.0, 0.0, 0.0]
+status = "SCALP_CAP_GEOMETRIC_FIT_UNVALIDATED"
+relative_scale_adjustment = 0.0
+initial_sym_trimmed_gap_mm = 2.9846377190992257
+final_sym_trimmed_gap_mm = 2.6500983929431956
+target = "bem/scalp_mesh.obj"
