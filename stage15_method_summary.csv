@@ -1,0 +1,16 @@
+mode,scenario,median_synthetic_error_mm,max_synthetic_error_mm,max_nearest_vertex_gap_mm,geometry_checks_pass,baseline_median_reference_difference_mm
+low_stage13,original,0.0000000,0.0000000,1.3590687,true,11.7090505
+low_stage13,larger_10pct,0.0000000,0.0000000,1.4949755,true,11.7090505
+low_stage13,wider_15pct,3.4624209,4.1118200,1.3120491,true,11.7090505
+low_stage13,longer_12pct,3.2080225,4.8865389,1.9176590,true,11.7090505
+low_stage13,smooth_asymmetry,6.8794528,10.6429354,1.9529203,true,11.7090505
+fractional35,original,0.0000000,0.0000000,1.9810847,true,14.5403782
+fractional35,larger_10pct,0.0000000,0.0000000,2.1791931,true,14.5403782
+fractional35,wider_15pct,2.3248606,2.7104587,0.8983019,true,14.5403782
+fractional35,longer_12pct,3.7471100,5.3679767,1.8037947,true,14.5403782
+fractional35,smooth_asymmetry,6.2896073,8.7562698,1.6357230,true,14.5403782
+fractional55,original,0.0000000,0.0000000,1.9588316,true,21.6118158
+fractional55,larger_10pct,0.0000000,0.0000000,2.1547147,true,21.6118158
+fractional55,wider_15pct,1.6838787,3.3931961,2.0210025,true,21.6118158
+fractional55,longer_12pct,3.6225472,4.3551461,1.2636331,true,21.6118158
+fractional55,smooth_asymmetry,5.8067278,9.3185070,1.7725831,true,21.6118158

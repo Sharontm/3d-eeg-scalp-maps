@@ -1,0 +1,12 @@
+STAGE 20 — GEOMETRIC QA (NOT ANATOMICAL VALIDATION)
+Channels: 28
+Connected CZ scalp graph component vertices: 17084
+CZ-to-graph snap: 0.859 mm
+Local triangle distance estimate median/max: 0.013 / 0.079 mm
+Displacement vs Stage16 median/max: 0.000 / 11.762 mm
+Minimum pairwise Euclidean electrode spacing: 25.925 mm
+Flagged sites (0): none
+
+Local triangle approximation uses triangles incident to nearest working vertices; it is not guaranteed global exact triangle distance.
+Stage 18 ear landmarks had ~17.7 mm snap gaps. C3/C4 anatomy remains uncertain.
+No clinical validation, real-subject landmark detection, or deformation generalization is established by these checks.

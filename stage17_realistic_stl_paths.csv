@@ -1,0 +1,7 @@
+set,region,scalp_path_mm,left_half_mm,right_half_mm,max_anchor_snap_mm,half_arc_imbalance_mm
+original,central,150.14624,77.18384,72.96240,1.33396,2.11072
+original,frontal,136.27044,66.94526,69.32518,0.95688,1.18996
+original,parietal,116.54128,55.76385,60.77743,0.95497,2.50679
+updated,central,159.04804,85.99261,73.05543,0.85915,6.46859
+updated,frontal,119.15799,57.76716,61.39083,1.44939,1.81183
+updated,parietal,135.91501,64.12741,71.78760,1.30521,3.83010
