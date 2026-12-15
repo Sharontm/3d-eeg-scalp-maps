@@ -1,0 +1,10 @@
+Phase C9: fully automatic provisional STL landmark refinement
+Axis convention: +Y front, -Y back, +Z superior, -X left
+This algorithm does not establish true nasion, tragus/preauricular landmarks, or inion.
+The ROI ranges and detection thresholds are heuristics tuned for this registered STL coordinate system.
+No independent anatomical ground truth or transfer to a different head was evaluated.
+NAS: [1.2027976794572786, 87.08083707356913, -13.878646058894777], method=MIDSAGITTAL_CONCAVITY, feature=2.52 mm, quality=LOW, fallback=false, delta_C7=17.89 mm, Profile dip; possible glabellar/nasal-root confusion; ROI snap 0.58 mm
+LPA: [-81.343260477308, -16.14118424508982, -23.809514265236423], method=ANTERIOR_EAR_PATCH, feature=25.72 mm, quality=LOW, fallback=false, delta_C7=25.72 mm, Ear-area guess, NOT canal/tragus identification; snap 2.62 mm
+RPA: [81.22562486183406, -16.064811762465705, -23.79381616299431], method=ANTERIOR_EAR_PATCH, feature=26.96 mm, quality=LOW, fallback=false, delta_C7=26.96 mm, Ear-area guess, NOT canal/tragus identification; snap 2.76 mm
+INI: [1.44607, -118.27131, 6.17914], method=C7_FALLBACK, feature=0.55 mm, quality=LOW, fallback=true, delta_C7=0.0 mm, Occipital bulge weak
+28-channel montage unmodified. Do NOT label any output independent=true.

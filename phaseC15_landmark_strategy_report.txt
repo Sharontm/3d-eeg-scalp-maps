@@ -1,0 +1,12 @@
+PHASE C15 — AUTOMATIC LANDMARK STRATEGY / INTERNAL PROVISIONAL OUTPUT
+All four points are UNVERIFIED. No independent reference measurements are available.
+Policy: choose C9 only if it is not a fallback; otherwise retain C7.
+No point is accepted on anatomical grounds. Phase A is comparison only.
+Head-specific frame: registered_realistic_stl_mm. Existing STL registration does not generalize to another head.
+C11 sensitivity is NOT anatomical localization error.
+C12 posterior profiles: 24 tested, 0 passing, strongest 1.26202 mm
+C16 must retain unverified flags and must not silently report 10-10 accuracy.
+NAS: C9_AUTOMATIC_GEOMETRY; ANATOMY_NOT_VERIFIED;DETECTOR_FALLBACK_IN_PARAMETER_GRID;PARAMETER_VARIATION_GT10MM;PHASEA_DISAGREEMENT_GT20MM
+LPA: C9_AUTOMATIC_GEOMETRY; ANATOMY_NOT_VERIFIED;C7_C9_DISAGREEMENT_GT20MM;PHASEA_DISAGREEMENT_GT20MM
+RPA: C9_AUTOMATIC_GEOMETRY; ANATOMY_NOT_VERIFIED;C7_C9_DISAGREEMENT_GT20MM;PHASEA_DISAGREEMENT_GT20MM
+INI: C7_GEOMETRIC_FALLBACK; ANATOMY_NOT_VERIFIED;NO_RELIABLE_OCCIPITAL_FEATURE;DETECTOR_FALLBACK_IN_PARAMETER_GRID

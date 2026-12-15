@@ -1,0 +1,16 @@
+PHASE C16 EXPERIMENTAL RECONSTRUCTION AUDIT
+Algorithm: regularized Gaussian kernel displacement of existing B7 sites; snap to voxelized connected scalp graph
+This is NOT a fresh independent 10-10 reconstruction, and NOT an anatomical-validation result.
+Unverified Phase A reference anchors + unverified C15 targets supply displacement. INI is excluded from field.
+Field sigma mm=75.0, regularizer=1.2, gain=0.65, cap mm=15.0
+Mesh and landmark frame=registered_realistic_stl_mm, current registration is head-specific
+Baseline min gap=("P7", "PO7", 15.708126738728112); close count=3
+Experimental min gap=("P7", "PO7", 15.785607819601866); close count=3
+Movement median=3.561489692998316 mm; maximum=5.819468548979606 mm
+C15 landmark quality flags:
+  NAS: ANATOMY_NOT_VERIFIED;DETECTOR_FALLBACK_IN_PARAMETER_GRID;PARAMETER_VARIATION_GT10MM;PHASEA_DISAGREEMENT_GT20MM
+  LPA: ANATOMY_NOT_VERIFIED;C7_C9_DISAGREEMENT_GT20MM;PHASEA_DISAGREEMENT_GT20MM
+  RPA: ANATOMY_NOT_VERIFIED;C7_C9_DISAGREEMENT_GT20MM;PHASEA_DISAGREEMENT_GT20MM
+  INI: ANATOMY_NOT_VERIFIED;NO_RELIABLE_OCCIPITAL_FEATURE;DETECTOR_FALLBACK_IN_PARAMETER_GRID
+Coordinates are vertex-snapped on voxel clustered scalp, not closest points on original triangles.
+No geometrical quality metric implies anatomical accuracy. Original B7 unchanged.

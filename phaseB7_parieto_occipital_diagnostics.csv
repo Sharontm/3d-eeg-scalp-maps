@@ -1,0 +1,5 @@
+label,anchor_start,anchor_end,route_fraction,path_length_mm,max_anchor_gap_mm,working_vertex_gap_mm,stage19_difference_mm,nearest_existing_label,nearest_existing_distance_mm,side_ok,needs_review
+PO3,P3,O1,0.550,53.294650,1.270887,0.169360,11.099745,O1,24.737180,true,false
+PO4,P4,O2,0.550,56.588231,0.823032,1.061902,4.202216,O2,23.249223,true,false
+PO7,P7,O1,0.300,52.988414,1.270887,0.490621,26.643904,P7,15.708127,true,true
+PO8,P8,O2,0.300,52.557211,0.823032,0.043274,24.573710,P8,15.775622,true,true

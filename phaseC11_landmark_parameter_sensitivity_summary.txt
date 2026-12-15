@@ -1,0 +1,9 @@
+Phase C11: detector parameter sensitivity, NOT localization accuracy
+Head-specific registered STL frame; heuristic C9 detector, unverified anatomical identities
+NAS | scenarios 27 | median C9 shift   0.00 mm | max  17.89 mm | fallback  8/27 | distinct points  3 | methods 2
+LPA | scenarios 27 | median C9 shift   2.66 mm | max   6.92 mm | fallback  0/27 | distinct points  6 | methods 1
+RPA | scenarios 27 | median C9 shift   3.58 mm | max   6.05 mm | fallback  0/27 | distinct points  8 | methods 1
+INI | scenarios 27 | median C9 shift   0.00 mm | max   0.00 mm | fallback 27/27 | distinct points  1 | methods 1
+Weak posterior prominence or fallback cannot be treated as stable inion detection.
+Baseline B7 28-channel montage has NOT been changed.
+Automatic parameter sensitivity does not establish true NAS/LPA/RPA/INI positions.

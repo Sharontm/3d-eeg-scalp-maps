@@ -1,0 +1,5 @@
+label,region,side,x_mm,y_mm,z_mm,arc_length_mm,anchor_snap_gap_mm,max_coronal_drift_mm,stage19_difference_mm,endpoint_x_mm,endpoint_z_mm
+F3,frontal,left,-44.73105,59.26306,48.54309,98.7599,1.4945,2.6391,0.5222,-59.73074,16.44377
+F4,frontal,right,46.45774,59.00246,48.89723,92.2463,1.4945,1.5304,5.1372,60.59645,16.22732
+P3,parietal,left,-53.85422,-78.86869,60.73177,110.9166,1.0473,2.0279,4.0777,-69.44053,21.26471
+P4,parietal,right,57.52177,-78.72053,58.40516,111.0192,1.0473,2.7108,7.2658,72.10694,21.54889

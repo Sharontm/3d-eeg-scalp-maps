@@ -1,0 +1,6 @@
+label,x_mm,y_mm,z_mm,coordinate_frame,source,independent,roi_vertices,near_extremum_vertices,ambiguity_spread_mm,description
+NAS,1.15364,89.98441,3.76919,registered_realistic_stl_mm,AUTOMATIC_GEOMETRY_PROXY,false,246,66,27.5113,anterior midline brow-region proxy; NOT nasion identification
+LPA,-93.72884,-38.54862,-21.35321,registered_realistic_stl_mm,AUTOMATIC_GEOMETRY_PROXY,false,1343,31,19.7908,outer left ear-region extremity; NOT preauricular point
+RPA,95.69933,-38.81592,-23.70983,registered_realistic_stl_mm,AUTOMATIC_GEOMETRY_PROXY,false,1348,39,17.9206,outer right ear-region extremity; NOT preauricular point
+INI,1.44607,-118.27131,6.17914,registered_realistic_stl_mm,AUTOMATIC_GEOMETRY_PROXY,false,374,105,14.2565,posterior midline occipital proxy; NOT inion
+CROWN_PROXY,0.85560,-26.37794,101.19935,registered_realistic_stl_mm,AUTOMATIC_GEOMETRY_PROXY,false,872,128,17.5692,highest nearby crown vertex

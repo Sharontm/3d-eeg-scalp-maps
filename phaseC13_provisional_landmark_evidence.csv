@@ -1,0 +1,5 @@
+label,x_mm,y_mm,z_mm,coordinate_frame,source,independent,verified,decision_status,C7_to_C9_mm,C11_median_displacement_mm,C11_max_displacement_mm,C11_fallback_count,C11_scenario_count,C9_fallback_to_C7,C9_to_PhaseA_mm
+NAS,1.20280,87.08084,-13.87865,registered_realistic_stl_mm,C9_AUTOMATIC_GEOMETRY,false,false,UNSTABLE_AND_UNVERIFIED,17.885,0.000,17.885,8,27,false,21.056
+LPA,-81.34326,-16.14118,-23.80951,registered_realistic_stl_mm,C9_AUTOMATIC_GEOMETRY,false,false,UNVERIFIED_GEOMETRIC_CANDIDATE,25.720,2.665,6.920,0,27,false,21.782
+RPA,81.22562,-16.06481,-23.79382,registered_realistic_stl_mm,C9_AUTOMATIC_GEOMETRY,false,false,UNVERIFIED_GEOMETRIC_CANDIDATE,26.965,3.580,6.046,0,27,false,21.685
+INI,1.44607,-118.27131,6.17914,registered_realistic_stl_mm,C9_AUTOMATIC_GEOMETRY,false,false,UNRESOLVED_NO_DETECTED_INION,0.000,0.000,0.000,27,27,true,NaN

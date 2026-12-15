@@ -1,0 +1,5 @@
+label,c7_x_mm,c7_y_mm,c7_z_mm,c9_x_mm,c9_y_mm,c9_z_mm,c9_method,c9_fallback,phaseA_available,phaseA_source,phaseA_x_mm,phaseA_y_mm,phaseA_z_mm,phaseA_surface_gap_mm,phaseA_to_c9_mm,phaseA_snap_to_c9_mm,c9_surface_gap_mm,screen_status,independent_truth,coordinate_frame
+NAS,1.15364,89.98441,3.76919,1.20280,87.08084,-13.87865,MIDSAGITTAL_CONCAVITY,false,true,FSAVERAGE_REFERENCE_ONLY,1.46763,85.06715,-34.83611,9.9526,21.0556,17.2151,0.0000,OFF_MESH_TRANSFER_UNVERIFIED,false,registered_realistic_stl_mm
+LPA,-93.72884,-38.54862,-21.35321,-81.34326,-16.14118,-23.80951,ANTERIOR_EAR_PATCH,false,true,FSAVERAGE_REFERENCE_ONLY,-80.61612,-29.08875,-41.31077,2.7317,21.7822,23.4606,0.0000,ON_MESH_TRANSFER_UNVERIFIED,false,registered_realistic_stl_mm
+RPA,95.69933,-38.81592,-23.70983,81.22562,-16.06481,-23.79382,ANTERIOR_EAR_PATCH,false,true,FSAVERAGE_REFERENCE_ONLY,84.36285,-28.50276,-41.27743,3.1388,21.6846,23.5208,0.0000,ON_MESH_TRANSFER_UNVERIFIED,false,registered_realistic_stl_mm
+INI,1.44607,-118.27131,6.17914,1.44607,-118.27131,6.17914,C7_FALLBACK,true,false,,,,,,,,0.0000,NO_TEMPLATE_REFERENCE,false,registered_realistic_stl_mm

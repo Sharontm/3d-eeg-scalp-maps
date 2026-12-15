@@ -1,0 +1,24 @@
+PHASE C17 — FINAL EXPERIMENTAL GEOMETRY AND ROBUSTNESS AUDIT
+Frame: registered_realistic_stl_mm
+B7 and C16 target channels: 28
+C16 self-reproduction maximum coordinate discrepancy: 7.242956242284179e-6 mm
+B7 minimum spacing: 15.708126738728112 mm; P7/PO7; close pairs <23mm: 3
+C16 minimum spacing: 15.785607860519654 mm; P7/PO7; close pairs <23mm: 3
+Mean mirror gap: B7=3.885531036214812 mm; C16=3.6325255698976395 mm
+Median/max C16 displacement from B7: 3.561493181024747/5.819466285077179 mm
+Nearest-vertex B7 median/max: 0.6024282487535317/1.4945355038711687 mm
+Nearest-vertex C16 median/max: 4.645704015832104e-6/7.242956242284179e-6 mm
+Landmark perturbation scenarios: 18 with exactly one anchor coordinate ±3.0 mm per scenario
+Perturbed minimum spacing: 15.785607819601866 to 16.273746479052946 mm
+Perturbed close pairs count: 3 to 3
+Max channel shift from C16 under perturbation: 3.3850462004040707 mm
+Landmarks NAS/LPA/RPA supplied by C15, unverified; INI excluded from deformation
+Close pair cutoff is exploratory, NOT standard 10-10 electrode spacing
+Voxel-mesh vertex proximity is not exact STL triangle distance; CAD geometry has no independent anatomical ground truth
+Perturbation robustness is NOT head-shape generalization or localization error
+B7 and C16 remain alternatives; nothing automatically selected or overwritten
+C15 flags:
+  NAS: ANATOMY_NOT_VERIFIED;DETECTOR_FALLBACK_IN_PARAMETER_GRID;PARAMETER_VARIATION_GT10MM;PHASEA_DISAGREEMENT_GT20MM
+  LPA: ANATOMY_NOT_VERIFIED;C7_C9_DISAGREEMENT_GT20MM;PHASEA_DISAGREEMENT_GT20MM
+  RPA: ANATOMY_NOT_VERIFIED;C7_C9_DISAGREEMENT_GT20MM;PHASEA_DISAGREEMENT_GT20MM
+  INI: ANATOMY_NOT_VERIFIED;NO_RELIABLE_OCCIPITAL_FEATURE;DETECTOR_FALLBACK_IN_PARAMETER_GRID

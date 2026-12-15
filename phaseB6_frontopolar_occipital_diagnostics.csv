@@ -1,0 +1,5 @@
+label,anchor_start,anchor_end,route_fraction,path_length_mm,max_anchor_gap_mm,working_vertex_gap_mm,stage19_difference_mm,needs_review
+FP1,FPZ,F7,0.450,74.747223,0.370335,0.458738,17.659797,false
+FP2,FPZ,F8,0.450,75.510718,0.370335,0.180139,12.563786,false
+O1,OZ,P7,0.350,83.475848,0.607334,1.270887,16.502728,false
+O2,OZ,P8,0.350,82.123451,0.617746,0.823032,12.361612,false

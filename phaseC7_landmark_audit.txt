@@ -1,0 +1,19 @@
+PHASE C7 — geometric proxies only; NOT anatomical landmarks
+Input model: /Users/sharontyanamenezes/Desktop/Uni Stuttgart/Semester 2 - WS26/Fachpraktikum EEG/3D_EEG_Scalp_Maps/head_model/realistic_head.stl
+Registration: /Users/sharontyanamenezes/Desktop/Uni Stuttgart/Semester 2 - WS26/Fachpraktikum EEG/3D_EEG_Scalp_Maps/registration_scalp_refined.toml
+Voxel size: 2.5 mm
+Axis assumption: +Y anterior, +Z up, -X left
+Crown height (mm): 101.19934702923047
+NAS ROI count: 246
+INI ROI count: 374
+LPA ROI count: 1343
+RPA ROI count: 1348
+CROWN_PROXY ROI count: 872
+NAS: xyz=[1.1536378817942534, 89.98441289698867, 3.7691851067118733], spread=27.51 mm; anterior midline brow-region proxy; NOT nasion identification
+LPA: xyz=[-93.72884041039791, -38.54861668373231, -21.353214120940475], spread=19.79 mm; outer left ear-region extremity; NOT preauricular point
+RPA: xyz=[95.69932762491827, -38.81591867882351, -23.70982602217353], spread=17.92 mm; outer right ear-region extremity; NOT preauricular point
+INI: xyz=[1.4460686985331677, -118.27131336651398, 6.179144204784507], spread=14.26 mm; posterior midline occipital proxy; NOT inion
+CROWN_PROXY: xyz=[0.8556008207566492, -26.377941304111104, 101.19934702923047], spread=17.57 mm; highest nearby crown vertex
+Geometric warnings: NAS near-extreme region has >18 mm spread (ambiguous); LPA near-extreme region has >18 mm spread (ambiguous)
+None of these values may be used as independent anatomical ground truth.
+No files B7, C5, C6, or target_landmarks.csv were modified.

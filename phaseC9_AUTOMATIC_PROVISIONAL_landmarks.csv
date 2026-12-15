@@ -1,0 +1,5 @@
+label,x_mm,y_mm,z_mm,coordinate_frame,source,independent,verified,method,feature_mm,geometric_quality,fallback_to_C7,delta_C7_mm,roi_count,notes
+NAS,1.20280,87.08084,-13.87865,registered_realistic_stl_mm,AUTOMATIC_STL_GEOMETRY,false,false,MIDSAGITTAL_CONCAVITY,2.516,LOW,false,17.885,409,Profile dip; possible glabellar/nasal-root confusion; ROI snap 0.58 mm
+LPA,-81.34326,-16.14118,-23.80951,registered_realistic_stl_mm,AUTOMATIC_STL_GEOMETRY,false,false,ANTERIOR_EAR_PATCH,25.720,LOW,false,25.720,675,Ear-area guess; NOT canal/tragus identification; snap 2.62 mm
+RPA,81.22562,-16.06481,-23.79382,registered_realistic_stl_mm,AUTOMATIC_STL_GEOMETRY,false,false,ANTERIOR_EAR_PATCH,26.965,LOW,false,26.965,713,Ear-area guess; NOT canal/tragus identification; snap 2.76 mm
+INI,1.44607,-118.27131,6.17914,registered_realistic_stl_mm,AUTOMATIC_STL_GEOMETRY,false,false,C7_FALLBACK,0.551,LOW,true,0.000,317,Occipital bulge weak

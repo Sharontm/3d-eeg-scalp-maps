@@ -1,0 +1,12 @@
+label,x_mm,y_mm,z_mm,method,anatomical_status
+FPZ,1.15280,89.97501,3.39897,phaseB1_provisional,UNVERIFIED
+FZ,1.24984,59.68657,69.95995,phaseB1_provisional,UNVERIFIED
+CZ,3.43636,-11.22494,100.31354,phaseB1_provisional,UNVERIFIED
+PZ,1.30684,-77.29825,86.04714,phaseB1_provisional,UNVERIFIED
+OZ,1.50238,-116.57228,23.45280,phaseB1_provisional,UNVERIFIED
+C3,-65.20140,-26.32786,71.38977,phaseB1_provisional,UNVERIFIED
+C4,69.99862,-26.17010,67.50417,phaseB1_provisional,UNVERIFIED
+F3,-44.73105,59.26306,48.54309,experimental_fronto_parietal_arc,UNVERIFIED
+F4,46.45774,59.00246,48.89723,experimental_fronto_parietal_arc,UNVERIFIED
+P3,-53.85422,-78.86869,60.73177,experimental_fronto_parietal_arc,UNVERIFIED
+P4,57.52177,-78.72053,58.40516,experimental_fronto_parietal_arc,UNVERIFIED

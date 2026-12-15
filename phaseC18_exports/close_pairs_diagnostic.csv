@@ -1,0 +1,7 @@
+variant,channel_a,channel_b,straight_line_mm,threshold_mm
+B7,P7,PO7,15.70813,23.0
+B7,P8,PO8,15.77562,23.0
+B7,PO3,PO7,21.05633,23.0
+C16,P7,PO7,15.78561,23.0
+C16,P8,PO8,16.30321,23.0
+C16,PO3,PO7,21.72232,23.0

@@ -1,0 +1,5 @@
+label,c7_x_mm,c7_y_mm,c7_z_mm,c7_ambiguity_spread_mm,reference_available,reference_source,reference_x_mm,reference_y_mm,reference_z_mm,c7_to_reference_mm,reference_full_stl_vertex_gap_mm,review_status
+NAS,1.15364,89.98441,3.76919,27.511,true,FSAVERAGE_REFERENCE_ONLY,1.46763,85.06715,-34.83611,38.9185,9.9526,UNVERIFIED
+LPA,-93.72884,-38.54862,-21.35321,19.791,true,FSAVERAGE_REFERENCE_ONLY,-80.61612,-29.08875,-41.31077,25.6853,2.7317,UNVERIFIED
+RPA,95.69933,-38.81592,-23.70983,17.921,true,FSAVERAGE_REFERENCE_ONLY,84.36285,-28.50276,-41.27743,23.3130,3.1388,UNVERIFIED
+INI,1.44607,-118.27131,6.17914,14.257,false,,,,,,,UNVERIFIED

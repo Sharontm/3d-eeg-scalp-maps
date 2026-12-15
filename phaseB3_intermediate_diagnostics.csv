@@ -1,0 +1,5 @@
+label,start_anchor,end_anchor,path_length_mm,max_anchor_gap_mm,nearest_graph_vertex_gap_mm,straight_midpoint_difference_mm,stage19_difference_mm
+FC3,F3,C3,93.90891,0.76480,0.62158,6.63955,0.89787
+FC4,F4,C4,94.62919,1.47818,0.91759,6.59523,2.79974
+FCZ,FZ,CZ,77.87078,1.49454,0.14584,6.08935,6.33865
+CPZ,CZ,PZ,71.08683,1.04730,0.46327,6.54927,5.21843

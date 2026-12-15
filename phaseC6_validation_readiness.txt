@@ -1,0 +1,11 @@
+PHASE C6 — INDEPENDENT VALIDATION READINESS
+Status: INCOMPLETE_INDEPENDENT_ANATOMICAL_VALIDATION
+Verified provenance landmarks: 0/4
+Frame-matched independently sourced electrodes: 0/28
+Reference frame required: registered_realistic_stl_mm
+B7 min pair: 15.708 mm, 3 pairs <23 mm
+C5 min pair: 21.077 mm, 3 pairs <23 mm
+B7: no independently verified, frame-matched data
+C5: no independently verified, frame-matched data
+Provenance declarations are not independent verification of measurement quality.
+Neither B7 nor C5 is designated an anatomically correct 10-10 montage.

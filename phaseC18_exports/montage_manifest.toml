@@ -1,0 +1,30 @@
+orientation = "registered head coordinate frame: +Y front; +Z up; -X anatomical left (assumed)"
+channel_labels = ["C3", "C4", "C5", "C6", "CPZ", "CZ", "F3", "F4", "F7", "F8", "FC3", "FC4", "FCZ", "FP1", "FP2", "FZ", "O1", "O2", "OZ", "P3", "P4", "P7", "P8", "PO3", "PO4", "PO7", "PO8", "PZ"]
+anatomical_validation = "NOT_PERFORMED"
+units = "mm"
+interpretation = "B7 is a geometric baseline. C16 is a deformation conditioned on provisional C15 landmarks; NOT independently verified 10-10 anatomy."
+coordinate_frame = "registered_realistic_stl_mm"
+format_version = "1.0"
+channel_count = 28
+distance_metric = "Euclidean 3D, not scalp geodesic; threshold exploratory"
+recommended_selection = "NONE - select B7 or C16 explicitly"
+
+[exports]
+geometry_QA = "geometry_QA.csv"
+comparison = "B7_C16_28_comparison.csv"
+close_pairs = "close_pairs_diagnostic.csv"
+C16 = "C16_28_electrodes.csv"
+B7 = "B7_28_electrodes.csv"
+
+[inputs]
+transform = "registration_scalp_refined.toml"
+landmarks = "phaseC15_PROVISIONAL_landmark_strategy.csv"
+C16 = "phaseC16_EXPERIMENTAL_landmark_conditioned_28.csv"
+head = "head_model/realistic_head.stl"
+B7 = "phaseB7_all28_candidates.csv"
+
+[landmark_provenance]
+INI = "PROVISIONAL_UNVERIFIED"
+RPA = "PROVISIONAL_UNVERIFIED"
+NAS = "PROVISIONAL_UNVERIFIED"
+LPA = "PROVISIONAL_UNVERIFIED"

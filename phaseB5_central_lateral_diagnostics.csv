@@ -1,0 +1,3 @@
+label,anchor,path_length_mm,working_vertex_gap_mm,outward_move_mm,downward_move_mm,max_AP_drift_mm,stage19_difference_mm,needs_review
+C5,C3,43.439544,0.924267,15.275713,29.496899,0.566090,5.908622,false
+C6,C4,43.630975,1.480999,13.125039,30.059240,0.283452,5.673851,false

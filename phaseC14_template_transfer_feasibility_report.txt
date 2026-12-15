@@ -1,0 +1,13 @@
+Phase C14 — diagnostic of existing transferred reference points
+Coordinate frame: registered_realistic_stl_mm
+Phase A reference provenance must be verified; these are not independent landmarks.
+Reference gap and pairwise disagreement are not anatomical localization errors.
+The 5-mm gap is an exploratory mesh-surface proximity screen, not an EEG tolerance.
+The nearest vertex is on a 2.5-mm voxel-clustered representation; gaps are approximate.
+A close-to-mesh reference cannot prove that the correct landmark was transferred.
+INI transfer unavailable from Phase A. No anatomical inion is determined.
+Original 28 electrode positions remain untouched.
+NAS | phaseA→surface   9.95 mm | phaseA→C9  21.06 mm | projected phaseA→C9  17.22 mm | C9→surface  0.00 mm | OFF_MESH_TRANSFER_UNVERIFIED
+LPA | phaseA→surface   2.73 mm | phaseA→C9  21.78 mm | projected phaseA→C9  23.46 mm | C9→surface  0.00 mm | ON_MESH_TRANSFER_UNVERIFIED
+RPA | phaseA→surface   3.14 mm | phaseA→C9  21.68 mm | projected phaseA→C9  23.52 mm | C9→surface  0.00 mm | ON_MESH_TRANSFER_UNVERIFIED
+INI | No Phase A template reference; C9→surface  0.00 mm | NO_TEMPLATE_REFERENCE

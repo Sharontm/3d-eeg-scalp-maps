@@ -1,0 +1,8 @@
+Phase C12: posterior STL contour diagnostic; NOT anatomical inion detection
+C9 INI candidate: [1.44607, -118.27131, 6.17914]
+Profiles: 24; with symmetric local prominence >=2.5 mm: 0
+Peak local prominence range: 0.34 to 1.26 mm
+No evaluated profile produced a strong symmetric local posterior protrusion.
+Inference: do NOT replace C9's fallback with an arbitrary maximum.
+The head may be smoothed or the occipital bony landmark poorly resolved by skin STL.
+No automatic inion is accepted or written as a landmark in this phase.

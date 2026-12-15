@@ -1,0 +1,15 @@
+PHASE C13 — Automatic landmark evidence audit
+STL: /Users/sharontyanamenezes/Desktop/Uni Stuttgart/Semester 2 - WS26/Fachpraktikum EEG/3D_EEG_Scalp_Maps/head_model/realistic_head.stl
+Coordinate frame: registered_realistic_stl_mm
+C7–C9 distances are METHOD DISAGREEMENT, not anatomy error.
+C11 displacements quantify PARAMETER SENSITIVITY, not accuracy.
+Phase A reference (where available) is transferred and unverified, not ground truth.
+C12 evaluated 24 posterior profiles; 0 met its exploratory prominence criterion.
+No morphological feature was accepted as an anatomical inion.
+NAS: UNSTABLE_AND_UNVERIFIED, C7–C9 17.89 mm; C11 max 17.89 mm; C11 fallback 8/27; C9 fallback false
+LPA: UNVERIFIED_GEOMETRIC_CANDIDATE, C7–C9 25.72 mm; C11 max 6.92 mm; C11 fallback 0/27; C9 fallback false
+RPA: UNVERIFIED_GEOMETRIC_CANDIDATE, C7–C9 26.96 mm; C11 max 6.05 mm; C11 fallback 0/27; C9 fallback false
+INI: UNRESOLVED_NO_DETECTED_INION, C7–C9 0.0 mm; C11 max 0.0 mm; C11 fallback 27/27; C9 fallback true
+Decision: do NOT overwrite B7 montage, do NOT mark landmarks verified or independent.
+Next method requirement: independent fiducials or validated head-template correspondence; perform registration and report uncertainty before 10–10 reconstruction.
+This experiment assesses one registered head. It does not show generalization to other heads.

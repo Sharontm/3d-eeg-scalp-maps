@@ -1,0 +1,9 @@
+Phase C10 automatic landmark center-sensitivity audit
+Original C9 candidates are all LOW geometric confidence. Inion was a C7 fallback.
+Perturbation: +/-4 mm x/y algorithm center estimates; unchanged STL, unchanged registration.
+This is parameter sensitivity, NOT independent anatomical validation or other-head robustness.
+NAS: median_shift_mm=2.464, max_shift_mm=5.021, fallback_runs=0/9, distinct_methods=1
+LPA: median_shift_mm=0.000, max_shift_mm=0.000, fallback_runs=0/9, distinct_methods=1
+RPA: median_shift_mm=0.000, max_shift_mm=0.000, fallback_runs=0/9, distinct_methods=1
+INI: median_shift_mm=0.000, max_shift_mm=0.000, fallback_runs=9/9, distinct_methods=1
+No landmarks, electrodes or registration were replaced.
